@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIMBANGAN NJ . TBS PRIMA - Sistem Nota Timbangan</title><meta name="theme-color" content="#14532d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+    <style>
+        /* Reset & Gaya Dasar (CSS Murni Tanpa CDN) */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #14532d;       /* Hijau tua sawit */
+            --primary-light: #166534;
+            --primary-soft: #ecfdf5;
+            --primary-border: #bbf7d0;
+            --accent: #d97706;        /* Kuning emas sawit */
+            --accent-hover: #b45309;
+            --danger: #dc2626;
+            --danger-soft: #fef2f2;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --bg: #f1f5f2;
+            --card: #ffffff;
+            --border: #d1d5db;
+            --border-dark: #374151;
+            --radius: 10px;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header Aplikasi */
+        .app-header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 14px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .brand-subtitle {
+            margin: 2px 0 0 0;
+            font-size: 0.78rem;
+            color: #d1fae5;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-format-select {
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background-color: #052e16;
+            color: #ffffff;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .print-format-select:focus {
+            border-color: #f59e0b;
+        }
+
+        /* Tombol */
+        button, .btn {
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.08s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-print {
+            background-color: #f59e0b;
+            color: #111827;
+        }
+
+        .btn-print:hover {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+
+        .btn-save {
+            background-color: #16a34a;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-save:hover {
+            background-color: #15803d;
+        }
+
+        .btn-download {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-download:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            border-color: #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+        }
+
+        .btn-csv {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-csv:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-add {
+            width: 100%;
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            border: 2px dashed #4ade80;
+            margin-top: 10px;
+            padding: 10px;
+        }
+
+        .btn-add:hover {
+            background-color: #d1fae5;
+        }
+
+        .btn-save-full {
+            width: 100%;
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 11px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-save-full:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-danger-sm {
+            background-color: var(--danger-soft);
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+        }
+
+        .btn-danger-sm:hover {
+            background-color: #fee2e2;
+        }
+
+        .btn-load-sm {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+        }
+
+        .btn-load-sm:hover {
+            background-color: #d1fae5;
+        }
+
+        .btn-reset {
+            background-color: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            font-size: 0.8rem;
+            padding: 7px 12px;
+        }
+
+        .btn-reset:hover {
+            background-color: #e5e7eb;
+        }
+
+        /* Layout Utama */
+        .page-wrapper {
+            max-width: 1280px;
+            margin: 20px auto 36px auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (min-width: 960px) {
+            .main-container {
+                grid-template-columns: 440px 1fr;
+            }
+        }
+
+        /* Panel Form (Kiri) */
+        .panel-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background-color: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid #e5e7eb;
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .card-title {
+            margin: 0 0 14px 0;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 480px) {
+            .form-grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 9px 11px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: var(--text);
+            background-color: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .input-group input {
+            flex: 1;
+        }
+
+        .input-with-unit {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-with-unit input {
+            padding-right: 40px;
+        }
+
+        .input-with-unit.prefix input {
+            padding-right: 11px;
+            padding-left: 34px;
+        }
+
+        .unit-label {
+            position: absolute;
+            right: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .prefix-label {
+            position: absolute;
+            left: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* Toggle Mode Potongan (Kg / %) */
+        .mode-toggle {
+            display: inline-flex;
+            background-color: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .mode-btn {
+            padding: 3px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 5px;
+            border: none;
+            background: transparent;
+            color: #4b5563;
+            cursor: pointer;
+        }
+
+        .mode-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .potongan-hint {
+            font-size: 0.75rem;
+            color: var(--accent-hover);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Daftar Baris Timbangan */
+        .weight-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .weight-row {
+            display: grid;
+            grid-template-columns: 36px 1fr auto;
+            align-items: center;
+            gap: 8px;
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 6px 8px;
+        }
+
+        .row-index {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            background-color: var(--primary-soft);
+            border: 1px solid var(--primary-border);
+            border-radius: 6px;
+            padding: 5px 0;
+        }
+
+        .weight-row input {
+            width: 100%;
+            padding: 7px 34px 7px 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-align: right;
+            outline: none;
+        }
+
+        .weight-row input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.12);
+        }
+
+        .weight-actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* Panel Pratinjau Nota (Kanan) */
+        .preview-label {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            padding: 0 4px;
+        }
+
+        .preview-label span.hint {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .preview-stage {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Nota Resmi - Mode A4 Portrait */
+        .receipt-sheet {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 26px 28px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            color: #111827;
+            transition: max-width 0.2s ease, padding 0.2s ease;
+        }
+
+        .receipt-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        .receipt-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .receipt-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            border: 2px solid #052e16;
+        }
+
+        .receipt-company {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+            line-height: 1.15;
+        }
+
+        .receipt-tagline {
+            margin: 3px 0 0 0;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .receipt-meta {
+            text-align: right;
+            font-size: 0.82rem;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            padding: 8px 12px;
+            min-width: 190px;
+        }
+
+        .receipt-meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 3px;
+        }
+
+        .receipt-meta-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .receipt-meta-label {
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .receipt-meta-value {
+            font-weight: 700;
+            color: #111827;
+        }
+
+        /* Info Pelanggan di Nota */
+        .receipt-customer-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px 16px;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            font-size: 0.86rem;
+        }
+
+        .info-item-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .info-item-value {
+            display: block;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 1px;
+        }
+
+        /* Tabel Rincian Timbangan */
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
+
+        .receipt-table thead th {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 9px 12px;
+            font-weight: 700;
+            border: 1px solid var(--primary);
+            text-align: left;
+        }
+
+        .receipt-table thead th.col-no {
+            width: 56px;
+            text-align: center;
+        }
+
+        .receipt-table thead th.col-weight {
+            width: 150px;
+            text-align: right;
+        }
+
+        .receipt-table tbody td {
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            color: #1f2937;
+        }
+
+        .receipt-table tbody tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .receipt-table tbody td.col-no {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .receipt-table tbody td.col-weight {
+            text-align: right;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .receipt-table tfoot td {
+            padding: 9px 12px;
+            border: 1px solid var(--primary);
+            background-color: var(--primary-soft);
+            font-weight: 800;
+            color: #052e16;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Ringkasan Perhitungan */
+        .receipt-summary-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 22px;
+            align-items: start;
+        }
+
+        @media (min-width: 560px) {
+            .receipt-summary-wrap {
+                grid-template-columns: 1fr 320px;
+            }
+        }
+
+        .receipt-note-box {
+            background-color: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 7px;
+            padding: 10px 13px;
+            font-size: 0.82rem;
+            color: #78350f;
+        }
+
+        .receipt-note-title {
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .receipt-note-text {
+            margin: 0;
+            color: #451a03;
+            font-style: italic;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .summary-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-table td:last-child {
+            text-align: right;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .summary-row-cut td {
+            color: #b91c1c;
+        }
+
+        .summary-row-netto td {
+            background-color: #f0fdf4;
+            color: #14532d;
+            font-weight: 800;
+            border-top: 1px solid #86efac;
+            border-bottom: 1px solid #86efac;
+        }
+
+        .summary-row-total td {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 1.08rem;
+            font-weight: 900;
+            padding: 10px 10px;
+            border: 1px solid var(--primary);
+        }
+
+        /* Tanda Tangan */
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed #9ca3af;
+            text-align: center;
+            font-size: 0.86rem;
+        }
+
+        .signature-role {
+            margin: 0 0 56px 0;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .signature-name {
+            display: inline-block;
+            min-width: 160px;
+            padding-top: 4px;
+            border-top: 1px solid #1f2937;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .receipt-footer-text {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Gaya Pratinjau Mode Thermal (58mm & 80mm) */
+        .receipt-sheet.mode-thermal-58,
+        .receipt-sheet.mode-thermal-80 {
+            font-family: "Courier New", Courier, monospace;
+            border: 1px dashed #4b5563;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 {
+            max-width: 240px;
+            padding: 12px 10px;
+            font-size: 11px;
+        }
+
+        .receipt-sheet.mode-thermal-80 {
+            max-width: 320px;
+            padding: 14px 14px;
+            font-size: 12px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-header,
+        .receipt-sheet.mode-thermal-80 .receipt-header {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            border-bottom: 1px dashed #000000;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-brand,
+        .receipt-sheet.mode-thermal-80 .receipt-brand {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-logo,
+        .receipt-sheet.mode-thermal-80 .receipt-logo {
+            display: none;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-company {
+            font-size: 13px;
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-80 .receipt-company {
+            font-size: 15px;
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-tagline,
+        .receipt-sheet.mode-thermal-80 .receipt-tagline {
+            font-size: 10px;
+            color: #111827;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-meta,
+        .receipt-sheet.mode-thermal-80 .receipt-meta {
+            width: 100%;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            border-top: 1px dashed #000000;
+            border-radius: 0;
+            padding: 6px 0 0 0;
+            font-size: inherit;
+            text-align: left;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-customer-box,
+        .receipt-sheet.mode-thermal-80 .receipt-customer-box {
+            grid-template-columns: 1fr;
+            gap: 4px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed #000000;
+            border-radius: 0;
+            padding: 0 0 8px 0;
+            margin-bottom: 8px;
+            font-size: inherit;
+        }
+
+        .receipt-sheet.mode-thermal-58 .info-item-label,
+        .receipt-sheet.mode-thermal-80 .info-item-label {
+            display: inline;
+            font-size: inherit;
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .info-item-label::after,
+        .receipt-sheet.mode-thermal-80 .info-item-label::after {
+            content: ": ";
+        }
+
+        .receipt-sheet.mode-thermal-58 .info-item-value,
+        .receipt-sheet.mode-thermal-80 .info-item-value {
+            display: inline;
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-table,
+        .receipt-sheet.mode-thermal-80 .receipt-table {
+            font-size: inherit;
+            margin-bottom: 8px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-table thead th,
+        .receipt-sheet.mode-thermal-80 .receipt-table thead th {
+            background: transparent;
+            color: #000000;
+            border: none;
+            border-bottom: 1px dashed #000000;
+            padding: 4px 2px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-table thead th.col-no,
+        .receipt-sheet.mode-thermal-80 .receipt-table thead th.col-no {
+            width: 28px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-table thead th.col-weight,
+        .receipt-sheet.mode-thermal-80 .receipt-table thead th.col-weight {
+            width: auto;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-table tbody td,
+        .receipt-sheet.mode-thermal-80 .receipt-table tbody td {
+            border: none;
+            background: transparent !important;
+            padding: 3px 2px;
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-table tfoot td,
+        .receipt-sheet.mode-thermal-80 .receipt-table tfoot td {
+            background: transparent;
+            color: #000000;
+            border: none;
+            border-top: 1px dashed #000000;
+            border-bottom: 1px dashed #000000;
+            padding: 5px 2px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-summary-wrap,
+        .receipt-sheet.mode-thermal-80 .receipt-summary-wrap {
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-note-box,
+        .receipt-sheet.mode-thermal-80 .receipt-note-box {
+            order: 2;
+            background: transparent;
+            border: 1px dashed #000000;
+            color: #000000;
+            padding: 5px 6px;
+            font-size: 10px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-note-text,
+        .receipt-sheet.mode-thermal-80 .receipt-note-text {
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .summary-table,
+        .receipt-sheet.mode-thermal-80 .summary-table {
+            font-size: inherit;
+        }
+
+        .receipt-sheet.mode-thermal-58 .summary-table td,
+        .receipt-sheet.mode-thermal-80 .summary-table td {
+            border: none;
+            padding: 3px 2px;
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .summary-row-netto td,
+        .receipt-sheet.mode-thermal-80 .summary-row-netto td,
+        .receipt-sheet.mode-thermal-58 .summary-row-cut td,
+        .receipt-sheet.mode-thermal-80 .summary-row-cut td {
+            background: transparent;
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .summary-row-total td,
+        .receipt-sheet.mode-thermal-80 .summary-row-total td {
+            background: transparent;
+            color: #000000;
+            border-top: 1px dashed #000000;
+            border-bottom: 1px dashed #000000;
+            font-size: 1.15em;
+            padding: 6px 2px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .signature-grid,
+        .receipt-sheet.mode-thermal-80 .signature-grid {
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            font-size: 10px;
+        }
+
+        .receipt-sheet.mode-thermal-58 .signature-role,
+        .receipt-sheet.mode-thermal-80 .signature-role {
+            margin-bottom: 32px;
+            color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .signature-name,
+        .receipt-sheet.mode-thermal-80 .signature-name {
+            min-width: 80px;
+            color: #000000;
+            border-top-color: #000000;
+        }
+
+        .receipt-sheet.mode-thermal-58 .receipt-footer-text,
+        .receipt-sheet.mode-thermal-80 .receipt-footer-text {
+            margin-top: 10px;
+            font-size: 10px;
+            color: #000000;
+        }
+
+        /* Bagian Riwayat Transaksi */
+        .history-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .history-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            .history-controls {
+                width: auto;
+            }
+        }
+
+        .search-input {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-width: 220px;
+            flex: 1;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+            min-width: 680px;
+        }
+
+        .history-table thead th {
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 700;
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--primary-border);
+        }
+
+        .history-table thead th.text-right,
+        .history-table tbody td.text-right {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .history-table tbody td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: middle;
+        }
+
+        .history-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .history-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Toast Notifikasi */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #111827;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 60;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Aturan Cetak A4 Portrait 1 Lembar (Default) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+
+            html, body {
+                background-color: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .page-wrapper,
+            .main-container,
+            .preview-stage {
+                display: block !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .receipt-sheet {
+                box-shadow: none !important;
+                border: 2px solid #111827 !important;
+                border-radius: 6px !important;
+                padding: 18px 20px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .receipt-sheet.mode-thermal-58 {
+                width: 54mm !important;
+                max-width: 54mm !important;
+                margin: 0 auto !important;
+                border: none !important;
+                padding: 2mm !important;
+                border-radius: 0 !important;
+            }
+
+            .receipt-sheet.mode-thermal-80 {
+                width: 74mm !important;
+                max-width: 74mm !important;
+                margin: 0 auto !important;
+                border: none !important;
+                padding: 3mm !important;
+                border-radius: 0 !important;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+    <style id="dynamicPrintPageStyle"></style>
+</head>
+<body>
+
+    <!-- Header Aplikasi -->
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div>
+                <h1 class="brand-title">TIMBANGAN NJ . TBS PRIMA</h1>
+                <p class="brand-subtitle">Jasa Penimbangan &amp; Pembelian Tandan Buah Segar / Sawit</p>
+            </div>
+            <div class="header-actions">
+                <select id="selectPrintFormat" class="print-format-select" title="Pilih Format Cetak">
+                    <option value="a4">Format: A4 Portrait</option>
+                    <option value="thermal58">Format: Thermal 58mm</option>
+                    <option value="thermal80">Format: Thermal 80mm</option>
+                </select>
+                <button type="button" id="btnSaveHistoryTop" class="btn-save">&#128190; Simpan ke Riwayat</button>
+                <button type="button" id="btnPrint" class="btn-print">&#128424; Cetak Nota</button>
+                <button type="button" id="btnDownload" class="btn-download">&#128229; Unduh Nota (.html)</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <!-- Konten Utama 2 Kolom -->
+        <main class="main-container">
+
+            <!-- Panel Kiri: Form Input -->
+            <section class="panel-form no-print">
+
+                <!-- Kartu Informasi Nota -->
+                <div class="card">
+                    <h2 class="card-title">
+                        <span>Informasi Nota</span>
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-grid form-grid-2">
+                            <div class="field">
+                                <label for="inputNota">Nomor Nota</label>
+                                <div class="input-group">
+                                    <input type="text" id="inputNota" placeholder="NJ-2026-0001">
+                                    <button type="button" id="btnRandomNota" class="btn-secondary" title="Acak Nomor Nota">Acak</button>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="inputTanggal">Tanggal &amp; Waktu</label>
+                                <input type="datetime-local" id="inputTanggal">
+                            </div>
+                        </div>
+
+                        <div class="form-grid form-grid-2">
+                            <div class="field">
+                                <label for="inputPelanggan">Nama Pelanggan / Petani</label>
+                                <input type="text" id="inputPelanggan" placeholder="Masukkan nama pelanggan">
+                            </div>
+                            <div class="field">
+                                <label for="inputPlat">Plat Kendaraan</label>
+                                <input type="text" id="inputPlat" placeholder="Contoh: DD 1234 XX">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="inputPetugas">Petugas / Kasir</label>
+                            <input type="text" id="inputPetugas" value="Admin / Nasri">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Daftar Baris Timbangan -->
+                <div class="card">
+                    <h2 class="card-title">
+                        <span>Rincian Timbangan (Kg)</span>
+                        <span class="badge" id="badgeRowCount">1 Baris</span>
+                    </h2>
+
+                    <div class="weight-list" id="weightListContainer"></div>
+
+                    <button type="button" id="btnAddRow" class="btn-add">+ Tambah Baris</button>
+
+                    <div class="weight-actions-bar">
+                        <span style="font-size: 0.82rem; font-weight: 700; color: #14532d;">
+                            Total Bruto: <span id="formTotalBruto">0 Kg</span>
+                        </span>
+                        <button type="button" id="btnResetDefault" class="btn-reset">Reset data awal</button>
+                    </div>
+                </div>
+
+                <!-- Kartu Potongan & Harga -->
+                <div class="card">
+                    <h2 class="card-title">
+                        <span>Potongan &amp; Harga Sawit</span>
+                        <div class="mode-toggle" role="group" aria-label="Mode Potongan">
+                            <button type="button" id="btnModeKg" class="mode-btn active">Kg</button>
+                            <button type="button" id="btnModePercent" class="mode-btn">%</button>
+                        </div>
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-grid form-grid-2">
+                            <div class="field">
+                                <label for="inputPotongan" id="labelPotongan">Potongan (Kg)</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="inputPotongan" min="0" step="0.1" value="0">
+                                    <span class="unit-label" id="unitPotongan">Kg</span>
+                                </div>
+                                <span class="potongan-hint" id="potonganConvertedHint" style="display: none;">= 0 Kg</span>
+                            </div>
+                            <div class="field">
+                                <label for="inputHarga">Harga Sawit per Kg</label>
+                                <div class="input-with-unit prefix">
+                                    <span class="prefix-label">Rp</span>
+                                    <input type="number" id="inputHarga" min="0" step="10" value="2570">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="inputCatatan">Catatan / Alasan Potongan (Opsional)</label>
+                            <input type="text" id="inputCatatan" placeholder="Misal: Air / Sampah / Tangkai">
+                        </div>
+
+                        <button type="button" id="btnSaveHistoryForm" class="btn-save-full">&#128190; Simpan Nota ke Riwayat Transaksi</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Panel Kanan: Pratinjau Nota Resmi -->
+            <section class="panel-preview">
+                <div class="preview-label no-print">
+                    <span>Pratinjau Nota Resmi (Real-Time)</span>
+                    <span class="hint" id="previewFormatHint">Pas 1 Lembar Kertas A4 Portrait</span>
+                </div>
+
+                <div class="preview-stage">
+                    <div class="receipt-sheet" id="receiptArea">
+                        <!-- Kop Nota -->
+                        <div class="receipt-header">
+                            <div class="receipt-brand">
+                                <div class="receipt-logo">NJ</div>
+                                <div>
+                                    <h2 class="receipt-company">TIMBANGAN NJ . TBS PRIMA</h2>
+                                    <p class="receipt-tagline">Jasa Penimbangan &amp; Pembelian Tandan Buah Segar / Sawit</p>
+                                </div>
+                            </div>
+                            <div class="receipt-meta">
+                                <div class="receipt-meta-row">
+                                    <span class="receipt-meta-label">No. Nota:</span>
+                                    <span class="receipt-meta-value" id="previewNota">-</span>
+                                </div>
+                                <div class="receipt-meta-row">
+                                    <span class="receipt-meta-label">Tanggal:</span>
+                                    <span class="receipt-meta-value" id="previewTanggal">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info Pelanggan & Kendaraan -->
+                        <div class="receipt-customer-box">
+                            <div>
+                                <span class="info-item-label">Pelanggan / Petani</span>
+                                <span class="info-item-value" id="previewPelanggan">-</span>
+                            </div>
+                            <div>
+                                <span class="info-item-label">Plat Kendaraan</span>
+                                <span class="info-item-value" id="previewPlat">-</span>
+                            </div>
+                            <div>
+                                <span class="info-item-label">Petugas / Kasir</span>
+                                <span class="info-item-value" id="previewPetugas">Admin / Nasri</span>
+                            </div>
+                        </div>
+
+                        <!-- Tabel Rincian Timbangan -->
+                        <table class="receipt-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-no">No</th>
+                                    <th>Keterangan</th>
+                                    <th class="col-weight">Berat (Kg)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="previewTableBody"></tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2" style="text-align: right;">TOTAL BRUTO</td>
+                                    <td style="text-align: right;" id="previewTableBruto">0 Kg</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <!-- Ringkasan & Catatan -->
+                        <div class="receipt-summary-wrap">
+                            <div class="receipt-note-box">
+                                <p class="receipt-note-title">Catatan / Alasan Potongan</p>
+                                <p class="receipt-note-text" id="previewCatatan">Tidak ada potongan tambahan.</p>
+                            </div>
+
+                            <table class="summary-table">
+                                <tr>
+                                    <td>Total Bruto</td>
+                                    <td id="previewBruto">0 Kg</td>
+                                </tr>
+                                <tr class="summary-row-cut">
+                                    <td id="previewPotonganLabel">Potongan (Kg)</td>
+                                    <td id="previewPotongan">- 0 Kg</td>
+                                </tr>
+                                <tr class="summary-row-netto">
+                                    <td>Berat Bersih / Netto</td>
+                                    <td id="previewNetto">0 Kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Harga per Kg</td>
+                                    <td id="previewHarga">Rp 0</td>
+                                </tr>
+                                <tr class="summary-row-total">
+                                    <td>TOTAL BAYAR</td>
+                                    <td id="previewTotalBayar">Rp 0</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Tanda Tangan -->
+                        <div class="signature-grid">
+                            <div>
+                                <p class="signature-role">Pelanggan / Pengirim,</p>
+                                <span class="signature-name" id="signPelanggan">( Pelanggan )</span>
+                            </div>
+                            <div>
+                                <p class="signature-role">Petugas Timbang,</p>
+                                <span class="signature-name" id="signPetugas">( Admin / Nasri )</span>
+                            </div>
+                        </div>
+
+                        <div class="receipt-footer-text">
+                            Terima kasih atas kepercayaan Anda bertransaksi di TIMBANGAN NJ . TBS PRIMA.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Panel Bawah: Riwayat Transaksi Tersimpan (localStorage) -->
+        <section class="card no-print" id="historySection">
+            <div class="history-header-bar">
+                <div>
+                    <h2 class="card-title" style="border: none; padding: 0; margin: 0;">
+                        <span>Riwayat Transaksi Tersimpan</span>
+                        <span class="badge" id="badgeHistoryCount">0 Nota</span>
+                    </h2>
+                    <p style="margin: 2px 0 0 0; font-size: 0.78rem; color: #6b7280;">
+                        Tersimpan otomatis di browser perangkat ini (localStorage).
+                    </p>
+                </div>
+
+                <div class="history-controls">
+                    <input type="text" id="inputSearchHistory" class="search-input" placeholder="Cari No. Nota atau Pelanggan...">
+                    <button type="button" id="btnExportCsv" class="btn-csv">&#128202; Ekspor CSV / Excel</button>
+                    <button type="button" id="btnClearHistory" class="btn-danger-sm">Hapus Semua</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>No. Nota</th>
+                            <th>Tanggal</th>
+                            <th>Pelanggan / Plat</th>
+                            <th class="text-right">Bruto</th>
+                            <th class="text-right">Potongan</th>
+                            <th class="text-right">Netto (Kg)</th>
+                            <th class="text-right">Total Bayar</th>
+                            <th class="text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="8" class="empty-state">Belum ada riwayat transaksi tersimpan.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast" class="toast no-print"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Konstanta & Data Default
+            var STORAGE_KEY = 'timbangan_nj_tbs_prima_history_v1';
+            var DEFAULT_WEIGHTS = [0];
+            var DEFAULT_PRICE = 2570;
+            var DEFAULT_POTONGAN = 0;
+            var DEFAULT_CUSTOMER = 'Pelanggan Umum';
+            var DEFAULT_PLAT = '-';
+            var DEFAULT_PETUGAS = 'Admin / Nasri';
+
+            var weights = DEFAULT_WEIGHTS.slice();
+            var potonganMode = 'kg'; // 'kg' atau 'percent'
+            var printFormat = 'a4';  // 'a4', 'thermal58', 'thermal80'
+            var historyList = [];
+            var toastTimer = null;
+
+            // Helper format angka Rupiah tanpa desimal
+            function formatRupiah(num) {
+                var value = Math.round(Number(num) || 0);
+                return 'Rp ' + value.toLocaleString('id-ID');
+            }
+
+            // Helper format angka Kg
+            function formatKg(num) {
+                var value = Number(num) || 0;
+                if (Number.isInteger(value)) {
+                    return value.toLocaleString('id-ID') + ' Kg';
+                }
+                return value.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' Kg';
+            }
+
+            // Helper format tanggal & waktu untuk input datetime-local
+            function getNowDateTimeLocal() {
+                var now = new Date();
+                var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+                return now.getFullYear() + '-' +
+                    pad(now.getMonth() + 1) + '-' +
+                    pad(now.getDate()) + 'T' +
+                    pad(now.getHours()) + ':' +
+                    pad(now.getMinutes());
+            }
+
+            // Helper format tanggal Indonesia untuk tampilan nota & tabel
+            function formatTanggalIndo(dateTimeStr) {
+                if (!dateTimeStr) {
+                    return '-';
+                }
+                var dateObj = new Date(dateTimeStr);
+                if (isNaN(dateObj.getTime())) {
+                    return dateTimeStr;
+                }
+                var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+                var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+                return pad(dateObj.getDate()) + ' ' +
+                    bulan[dateObj.getMonth()] + ' ' +
+                    dateObj.getFullYear() + ' ' +
+                    pad(dateObj.getHours()) + ':' +
+                    pad(dateObj.getMinutes());
+            }
+
+            // Buat nomor nota acak
+            function generateNotaNumber() {
+                var now = new Date();
+                var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+                var rand = Math.floor(1000 + Math.random() * 9000);
+                return 'NJ-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + rand;
+            }
+
+            // Escape CSV field dengan aman
+            function csvEscape(val) {
+                var str = String(val === null || val === undefined ? '' : val);
+                if (str.indexOf('"') !== -1 || str.indexOf(',') !== -1 || str.indexOf(';') !== -1 || str.indexOf('\n') !== -1) {
+                    return '"' + str.replace(/"/g, '""') + '"';
+                }
+                return str;
+            }
+
+            // Tampilkan notifikasi singkat
+            function showToast(message) {
+                var toastEl = document.getElementById('toast');
+                if (!toastEl) {
+                    return;
+                }
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                if (toastTimer) {
+                    clearTimeout(toastTimer);
+                }
+                toastTimer = setTimeout(function () {
+                    toastEl.classList.remove('show');
+                }, 2800);
+            }
+
+            // Terapkan format cetak (A4 / Thermal 58mm / Thermal 80mm)
+            function applyPrintFormat(format) {
+                printFormat = format;
+                var receipt = document.getElementById('receiptArea');
+                var hint = document.getElementById('previewFormatHint');
+                var dynamicStyle = document.getElementById('dynamicPrintPageStyle');
+
+                receipt.classList.remove('mode-thermal-58', 'mode-thermal-80');
+
+                if (format === 'thermal58') {
+                    receipt.classList.add('mode-thermal-58');
+                    hint.textContent = 'Pratinjau Struk Thermal 58mm';
+                    dynamicStyle.textContent = '@media print { @page { size: 58mm auto; margin: 2mm; } }';
+                } else if (format === 'thermal80') {
+                    receipt.classList.add('mode-thermal-80');
+                    hint.textContent = 'Pratinjau Struk Thermal 80mm';
+                    dynamicStyle.textContent = '@media print { @page { size: 80mm auto; margin: 3mm; } }';
+                } else {
+                    hint.textContent = 'Pas 1 Lembar Kertas A4 Portrait';
+                    dynamicStyle.textContent = '@media print { @page { size: A4 portrait; margin: 10mm; } }';
+                }
+            }
+
+            // Ubah mode potongan antara Kg dan Persen (%)
+            function setPotonganMode(mode) {
+                potonganMode = mode;
+                var btnKg = document.getElementById('btnModeKg');
+                var btnPct = document.getElementById('btnModePercent');
+                var label = document.getElementById('labelPotongan');
+                var unit = document.getElementById('unitPotongan');
+                var input = document.getElementById('inputPotongan');
+                var hint = document.getElementById('potonganConvertedHint');
+
+                if (mode === 'percent') {
+                    btnKg.classList.remove('active');
+                    btnPct.classList.add('active');
+                    label.textContent = 'Potongan (%)';
+                    unit.textContent = '%';
+                    input.max = '100';
+                    input.step = '0.1';
+                    hint.style.display = 'block';
+                } else {
+                    btnPct.classList.remove('active');
+                    btnKg.classList.add('active');
+                    label.textContent = 'Potongan (Kg)';
+                    unit.textContent = 'Kg';
+                    input.removeAttribute('max');
+                    input.step = '0.1';
+                    hint.style.display = 'none';
+                }
+                updateReceipt();
+            }
+
+            // Hitung seluruh nilai saat ini dari form
+            function calculateCurrentData() {
+                var nota = document.getElementById('inputNota').value.trim() || '-';
+                var tanggalRaw = document.getElementById('inputTanggal').value || getNowDateTimeLocal();
+                var pelanggan = document.getElementById('inputPelanggan').value.trim() || DEFAULT_CUSTOMER;
+                var plat = (document.getElementById('inputPlat').value.trim() || DEFAULT_PLAT).toUpperCase();
+                var petugas = document.getElementById('inputPetugas').value.trim() || DEFAULT_PETUGAS;
+                var catatan = document.getElementById('inputCatatan').value.trim();
+
+                var potonganInput = parseFloat(document.getElementById('inputPotongan').value) || 0;
+                if (potonganInput < 0) {
+                    potonganInput = 0;
+                }
+                if (potonganMode === 'percent' && potonganInput > 100) {
+                    potonganInput = 100;
+                }
+
+                var harga = parseFloat(document.getElementById('inputHarga').value) || 0;
+                if (harga < 0) {
+                    harga = 0;
+                }
+
+                var totalBruto = 0;
+                var cleanWeights = [];
+                weights.forEach(function (w) {
+                    var berat = parseFloat(w) || 0;
+                    if (berat < 0) {
+                        berat = 0;
+                    }
+                    cleanWeights.push(berat);
+                    totalBruto += berat;
+                });
+
+                var potonganKg = potonganMode === 'percent'
+                    ? (totalBruto * potonganInput) / 100
+                    : potonganInput;
+
+                var netto = Math.max(0, totalBruto - potonganKg);
+                var totalBayar = netto * harga;
+
+                return {
+                    nota: nota,
+                    tanggalRaw: tanggalRaw,
+                    tanggalDisplay: formatTanggalIndo(tanggalRaw),
+                    pelanggan: pelanggan,
+                    plat: plat,
+                    petugas: petugas,
+                    catatan: catatan,
+                    weights: cleanWeights,
+                    totalBruto: totalBruto,
+                    potonganMode: potonganMode,
+                    potonganValue: potonganInput,
+                    potonganKg: potonganKg,
+                    netto: netto,
+                    harga: harga,
+                    totalBayar: Math.round(totalBayar)
+                };
+            }
+
+            // Render ulang daftar input baris timbangan
+            function renderWeightInputs() {
+                var container = document.getElementById('weightListContainer');
+                var badge = document.getElementById('badgeRowCount');
+                container.innerHTML = '';
+
+                badge.textContent = weights.length + ' Baris';
+
+                weights.forEach(function (val, idx) {
+                    var row = document.createElement('div');
+                    row.className = 'weight-row';
+
+                    var numBadge = document.createElement('div');
+                    numBadge.className = 'row-index';
+                    numBadge.textContent = String(idx + 1);
+
+                    var inputWrap = document.createElement('div');
+                    inputWrap.className = 'input-with-unit';
+
+                    var input = document.createElement('input');
+                    input.type = 'number';
+                    input.min = '0';
+                    input.step = '0.1';
+                    input.value = val;
+                    input.setAttribute('aria-label', 'Berat timbangan ke-' + (idx + 1));
+
+                    input.addEventListener('input', function () {
+                        var parsed = parseFloat(this.value);
+                        weights[idx] = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+                        updateReceipt();
+                    });
+
+                    var unit = document.createElement('span');
+                    unit.className = 'unit-label';
+                    unit.textContent = 'Kg';
+
+                    inputWrap.appendChild(input);
+                    inputWrap.appendChild(unit);
+
+                    var delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'btn-danger-sm';
+                    delBtn.textContent = 'Hapus';
+                    delBtn.addEventListener('click', function () {
+                        if (weights.length <= 1) {
+                            weights[0] = 0;
+                        } else {
+                            weights.splice(idx, 1);
+                        }
+                        renderWeightInputs();
+                        updateReceipt();
+                    });
+
+                    row.appendChild(numBadge);
+                    row.appendChild(inputWrap);
+                    row.appendChild(delBtn);
+                    container.appendChild(row);
+                });
+            }
+
+            // Perbarui pratinjau nota dan seluruh kalkulasi secara real-time
+            function updateReceipt() {
+                var data = calculateCurrentData();
+
+                document.getElementById('previewNota').textContent = data.nota;
+                document.getElementById('previewTanggal').textContent = data.tanggalDisplay;
+                document.getElementById('previewPelanggan').textContent = data.pelanggan;
+                document.getElementById('previewPlat').textContent = data.plat;
+                document.getElementById('previewPetugas').textContent = data.petugas;
+                document.getElementById('previewCatatan').textContent = data.catatan || 'Tidak ada potongan tambahan.';
+                document.getElementById('signPelanggan').textContent = '( ' + data.pelanggan + ' )';
+                document.getElementById('signPetugas').textContent = '( ' + data.petugas + ' )';
+
+                // Render tabel rincian timbangan
+                var tbody = document.getElementById('previewTableBody');
+                tbody.innerHTML = '';
+                data.weights.forEach(function (berat, idx) {
+                    var tr = document.createElement('tr');
+                    var tdNo = document.createElement('td');
+                    tdNo.className = 'col-no';
+                    tdNo.textContent = String(idx + 1);
+
+                    var tdKet = document.createElement('td');
+                    tdKet.textContent = 'Timbangan ke-' + (idx + 1);
+
+                    var tdBerat = document.createElement('td');
+                    tdBerat.className = 'col-weight';
+                    tdBerat.textContent = formatKg(berat);
+
+                    tr.appendChild(tdNo);
+                    tr.appendChild(tdKet);
+                    tr.appendChild(tdBerat);
+                    tbody.appendChild(tr);
+                });
+
+                // Label potongan sesuai mode Kg / %
+                var potonganLabelText = data.potonganMode === 'percent'
+                    ? 'Potongan (' + data.potonganValue.toLocaleString('id-ID', { maximumFractionDigits: 2 }) + '%)'
+                    : 'Potongan (Kg)';
+
+                document.getElementById('previewPotonganLabel').textContent = potonganLabelText;
+                document.getElementById('potonganConvertedHint').textContent = '= ' + formatKg(data.potonganKg);
+
+                // Update tampilan total di form & nota
+                document.getElementById('formTotalBruto').textContent = formatKg(data.totalBruto);
+                document.getElementById('previewTableBruto').textContent = formatKg(data.totalBruto);
+                document.getElementById('previewBruto').textContent = formatKg(data.totalBruto);
+                document.getElementById('previewPotongan').textContent = '- ' + formatKg(data.potonganKg);
+                document.getElementById('previewNetto').textContent = formatKg(data.netto);
+                document.getElementById('previewHarga').textContent = formatRupiah(data.harga);
+                document.getElementById('previewTotalBayar').textContent = formatRupiah(data.totalBayar);
+            }
+
+            // === FITUR RIWAYAT TRANSAKSI (localStorage) ===
+            function loadHistoryFromStorage() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            historyList = parsed;
+                        }
+                    }
+                } catch (err) {
+                    historyList = [];
+                }
+            }
+
+            function saveHistoryToStorage() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(historyList));
+                } catch (err) {
+                    showToast('Gagal menyimpan ke localStorage (memori penuh?)');
+                }
+            }
+
+            function saveCurrentToHistory() {
+                var data = calculateCurrentData();
+                data.id = String(Date.now()) + '-' + Math.floor(Math.random() * 1000);
+                data.savedAt = new Date().toISOString();
+
+                // Jika nomor nota sudah ada, perbarui entri tersebut agar tidak duplikat
+                var existingIdx = historyList.findIndex(function (item) {
+                    return item.nota === data.nota && data.nota !== '-';
+                });
+
+                if (existingIdx !== -1) {
+                    historyList[existingIdx] = data;
+                    showToast('Riwayat nota ' + data.nota + ' diperbarui!');
+                } else {
+                    historyList.unshift(data);
+                    showToast('Nota ' + data.nota + ' disimpan ke riwayat!');
+                }
+
+                saveHistoryToStorage();
+                renderHistoryTable();
+            }
+
+            function loadRecordToForm(record) {
+                if (!record) {
+                    return;
+                }
+                weights = Array.isArray(record.weights) && record.weights.length > 0
+                    ? record.weights.slice()
+                    : DEFAULT_WEIGHTS.slice();
+
+                document.getElementById('inputNota').value = record.nota || generateNotaNumber();
+                document.getElementById('inputTanggal').value = record.tanggalRaw || getNowDateTimeLocal();
+                document.getElementById('inputPelanggan').value = record.pelanggan || DEFAULT_CUSTOMER;
+                document.getElementById('inputPlat').value = record.plat === '-' ? '' : (record.plat || '');
+                document.getElementById('inputPetugas').value = record.petugas || DEFAULT_PETUGAS;
+                document.getElementById('inputHarga').value = record.harga || DEFAULT_PRICE;
+                document.getElementById('inputCatatan').value = record.catatan || '';
+
+                setPotonganMode(record.potonganMode === 'percent' ? 'percent' : 'kg');
+                document.getElementById('inputPotongan').value = record.potonganValue || 0;
+
+                renderWeightInputs();
+                updateReceipt();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast('Nota ' + record.nota + ' dimuat ke formulir');
+            }
+
+            function deleteHistoryItem(id) {
+                historyList = historyList.filter(function (item) {
+                    return item.id !== id;
+                });
+                saveHistoryToStorage();
+                renderHistoryTable();
+                showToast('Transaksi dihapus dari riwayat');
+            }
+
+            function renderHistoryTable() {
+                var tbody = document.getElementById('historyTableBody');
+                var badge = document.getElementById('badgeHistoryCount');
+                var query = (document.getElementById('inputSearchHistory').value || '').trim().toLowerCase();
+
+                var filtered = historyList.filter(function (item) {
+                    if (!query) {
+                        return true;
+                    }
+                    var hay = ((item.nota || '') + ' ' + (item.pelanggan || '') + ' ' + (item.plat || '')).toLowerCase();
+                    return hay.indexOf(query) !== -1;
+                });
+
+                badge.textContent = historyList.length + ' Nota';
+                tbody.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    var trEmpty = document.createElement('tr');
+                    var tdEmpty = document.createElement('td');
+                    tdEmpty.colSpan = 8;
+                    tdEmpty.className = 'empty-state';
+                    tdEmpty.textContent = query
+                        ? 'Tidak ada transaksi yang cocok dengan pencarian "' + query + '".'
+                        : 'Belum ada riwayat transaksi tersimpan. Klik "Simpan ke Riwayat" untuk menyimpan nota.';
+                    trEmpty.appendChild(tdEmpty);
+                    tbody.appendChild(trEmpty);
+                    return;
+                }
+
+                filtered.forEach(function (item) {
+                    var tr = document.createElement('tr');
+
+                    var tdNota = document.createElement('td');
+                    tdNota.innerHTML = '<strong>' + escapeHtml(item.nota) + '</strong>';
+
+                    var tdTgl = document.createElement('td');
+                    tdTgl.textContent = item.tanggalDisplay || formatTanggalIndo(item.tanggalRaw);
+
+                    var tdPel = document.createElement('td');
+                    tdPel.innerHTML = '<div><strong>' + escapeHtml(item.pelanggan) + '</strong></div>' +
+                        '<div style="font-size:0.75rem;color:#6b7280;">Plat: ' + escapeHtml(item.plat || '-') + '</div>';
+
+                    var tdBruto = document.createElement('td');
+                    tdBruto.className = 'text-right';
+                    tdBruto.textContent = formatKg(item.totalBruto);
+
+                    var tdPot = document.createElement('td');
+                    tdPot.className = 'text-right';
+                    var potTxt = item.potonganMode === 'percent'
+                        ? item.potonganValue + '% (' + formatKg(item.potonganKg) + ')'
+                        : formatKg(item.potonganKg);
+                    tdPot.textContent = potTxt;
+
+                    var tdNetto = document.createElement('td');
+                    tdNetto.className = 'text-right';
+                    tdNetto.innerHTML = '<strong>' + formatKg(item.netto) + '</strong>';
+
+                    var tdTotal = document.createElement('td');
+                    tdTotal.className = 'text-right';
+                    tdTotal.innerHTML = '<strong style="color:#14532d;">' + formatRupiah(item.totalBayar) + '</strong>';
+
+                    var tdAksi = document.createElement('td');
+                    tdAksi.className = 'text-right';
+                    var actionWrap = document.createElement('div');
+                    actionWrap.className = 'history-actions';
+
+                    var btnLoad = document.createElement('button');
+                    btnLoad.type = 'button';
+                    btnLoad.className = 'btn-load-sm';
+                    btnLoad.textContent = 'Muat';
+                    btnLoad.addEventListener('click', function () {
+                        loadRecordToForm(item);
+                    });
+
+                    var btnDel = document.createElement('button');
+                    btnDel.type = 'button';
+                    btnDel.className = 'btn-danger-sm';
+                    btnDel.textContent = 'Hapus';
+                    btnDel.addEventListener('click', function () {
+                        deleteHistoryItem(item.id);
+                    });
+
+                    actionWrap.appendChild(btnLoad);
+                    actionWrap.appendChild(btnDel);
+                    tdAksi.appendChild(actionWrap);
+
+                    tr.appendChild(tdNota);
+                    tr.appendChild(tdTgl);
+                    tr.appendChild(tdPel);
+                    tr.appendChild(tdBruto);
+                    tr.appendChild(tdPot);
+                    tr.appendChild(tdNetto);
+                    tr.appendChild(tdTotal);
+                    tr.appendChild(tdAksi);
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function escapeHtml(str) {
+                return String(str === null || str === undefined ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            // === EKSPOR RIWAYAT KE CSV / EXCEL ===
+            function exportHistoryToCsv() {
+                if (historyList.length === 0) {
+                    showToast('Riwayat masih kosong. Simpan nota terlebih dahulu.');
+                    return;
+                }
+
+                var headers = [
+                    'No Nota',
+                    'Tanggal',
+                    'Pelanggan',
+                    'Plat',
+                    'Petugas',
+                    'Rincian Berat (Kg)',
+                    'Total Bruto (Kg)',
+                    'Potongan',
+                    'Netto (Kg)',
+                    'Harga/Kg (Rp)',
+                    'Total Bayar (Rp)',
+                    'Catatan'
+                ];
+
+                var rows = [headers.join(',')];
+
+                historyList.forEach(function (item) {
+                    var potDesc = item.potonganMode === 'percent'
+                        ? item.potonganValue + '% (' + Number(item.potonganKg || 0).toFixed(2) + ' Kg)'
+                        : Number(item.potonganKg || 0).toFixed(2) + ' Kg';
+
+                    var rincian = Array.isArray(item.weights) ? item.weights.join(' + ') : '';
+
+                    var row = [
+                        csvEscape(item.nota),
+                        csvEscape(item.tanggalDisplay || item.tanggalRaw),
+                        csvEscape(item.pelanggan),
+                        csvEscape(item.plat),
+                        csvEscape(item.petugas),
+                        csvEscape(rincian),
+                        csvEscape(item.totalBruto),
+                        csvEscape(potDesc),
+                        csvEscape(Number(item.netto || 0).toFixed(2)),
+                        csvEscape(item.harga),
+                        csvEscape(item.totalBayar),
+                        csvEscape(item.catatan || '')
+                    ];
+                    rows.push(row.join(','));
+                });
+
+                // UTF-8 BOM agar Excel langsung membaca karakter & kolom dengan rapi
+                var csvContent = '\uFEFF' + rows.join('\r\n');
+                var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                var url = URL.createObjectURL(blob);
+                var link = document.createElement('a');
+                var dateStamp = new Date().toISOString().slice(0, 10);
+                link.href = url;
+                link.download = 'Riwayat_Timbangan_NJ_' + dateStamp + '.csv';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('File CSV berhasil diunduh!');
+            }
+
+            // === CETAK & UNDUH HTML STANDALONE ===
+            function buildStandaloneReceiptHtml() {
+                var styleContent = document.querySelector('style').innerHTML;
+                var dynamicPageRule = document.getElementById('dynamicPrintPageStyle').textContent || '';
+                var receiptHtml = document.getElementById('receiptArea').outerHTML;
+                var notaName = (document.getElementById('inputNota').value.trim() || 'Nota').replace(/[^a-zA-Z0-9_-]/g, '_');
+
+                var wrapperMaxWidth = '210mm';
+                if (printFormat === 'thermal58') {
+                    wrapperMaxWidth = '260px';
+                } else if (printFormat === 'thermal80') {
+                    wrapperMaxWidth = '340px';
+                }
+
+                var lines = [];
+                lines.push('<!DOCTYPE html>');
+                lines.push('<html lang="id">');
+                lines.push('<head>');
+                lines.push('<meta charset="UTF-8">');
+                lines.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">');
+                lines.push('<title>Nota Timbangan - ' + notaName + ' | TIMBANGAN NJ . TBS PRIMA</title>');
+                lines.push('<style>' + styleContent + '\n' + dynamicPageRule + '</style>');
+                lines.push('</head>');
+                lines.push('<body style="background:#f3f4f6;padding:16px;">');
+                lines.push('<div class="no-print" style="max-width:' + wrapperMaxWidth + ';margin:0 auto 12px auto;text-align:right;">');
+                lines.push('<button type="button" onclick="window.print()" class="btn-print">&#128424; Cetak / Simpan PDF</button>');
+                lines.push('</div>');
+                lines.push('<div style="max-width:' + wrapperMaxWidth + ';margin:0 auto;">' + receiptHtml + '</div>');
+                lines.push('</body>');
+                lines.push('</html>');
+
+                return lines.join('\n');
+            }
+
+            function triggerPrintReceipt() {
+                try {
+                    if (window.self !== window.top) {
+                        var printTab = window.open('', '_blank');
+                        if (printTab && printTab.document) {
+                            printTab.document.open();
+                            printTab.document.write(buildStandaloneReceiptHtml());
+                            printTab.document.close();
+                            printTab.focus();
+                            setTimeout(function () {
+                                try {
+                                    printTab.print();
+                                } catch (errInner) {
+                                    showToast('Gunakan tombol Cetak / Simpan PDF di tab baru');
+                                }
+                            }, 250);
+                            return;
+                        }
+                    }
+                    window.print();
+                } catch (err) {
+                    downloadReceiptHtml();
+                    showToast('Membuka/mengunduh nota untuk dicetak');
+                }
+            }
+
+            function downloadReceiptHtml() {
+                var notaName = (document.getElementById('inputNota').value.trim() || 'TIMBANGAN_NJ').replace(/[^a-zA-Z0-9_-]/g, '_');
+                var htmlContent = buildStandaloneReceiptHtml();
+                var blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var link = document.createElement('a');
+                link.href = url;
+                link.download = 'Nota_' + notaName + '.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('Nota diunduh: Nota_' + notaName + '.html');
+            }
+
+            function resetToDefault() {
+                weights = DEFAULT_WEIGHTS.slice();
+                document.getElementById('inputNota').value = generateNotaNumber();
+                document.getElementById('inputTanggal').value = getNowDateTimeLocal();
+                document.getElementById('inputPelanggan').value = DEFAULT_CUSTOMER;
+                document.getElementById('inputPlat').value = '';
+                document.getElementById('inputPetugas').value = DEFAULT_PETUGAS;
+                document.getElementById('inputPotongan').value = DEFAULT_POTONGAN;
+                document.getElementById('inputHarga').value = DEFAULT_PRICE;
+                document.getElementById('inputCatatan').value = '';
+
+                setPotonganMode('kg');
+                renderWeightInputs();
+                updateReceipt();
+                showToast('Data dikembalikan ke data awal (1 baris)');
+            }
+
+            // Inisialisasi saat DOM selesai dimuat
+            document.addEventListener('DOMContentLoaded', function () {
+                document.getElementById('inputNota').value = generateNotaNumber();
+                document.getElementById('inputTanggal').value = getNowDateTimeLocal();
+                document.getElementById('inputPelanggan').value = DEFAULT_CUSTOMER;
+                document.getElementById('inputPetugas').value = DEFAULT_PETUGAS;
+                document.getElementById('inputPotongan').value = DEFAULT_POTONGAN;
+                document.getElementById('inputHarga').value = DEFAULT_PRICE;
+
+                var watchedIds = [
+                    'inputNota',
+                    'inputTanggal',
+                    'inputPelanggan',
+                    'inputPlat',
+                    'inputPetugas',
+                    'inputPotongan',
+                    'inputHarga',
+                    'inputCatatan'
+                ];
+                watchedIds.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', updateReceipt);
+                        el.addEventListener('change', updateReceipt);
+                    }
+                });
+
+                document.getElementById('selectPrintFormat').addEventListener('change', function () {
+                    applyPrintFormat(this.value);
+                });
+
+                document.getElementById('btnModeKg').addEventListener('click', function () {
+                    setPotonganMode('kg');
+                });
+                document.getElementById('btnModePercent').addEventListener('click', function () {
+                    setPotonganMode('percent');
+                });
+
+                document.getElementById('btnRandomNota').addEventListener('click', function () {
+                    document.getElementById('inputNota').value = generateNotaNumber();
+                    updateReceipt();
+                });
+
+                document.getElementById('btnAddRow').addEventListener('click', function () {
+                    weights.push(0);
+                    renderWeightInputs();
+                    updateReceipt();
+                });
+
+                document.getElementById('btnResetDefault').addEventListener('click', resetToDefault);
+                document.getElementById('btnSaveHistoryTop').addEventListener('click', saveCurrentToHistory);
+                document.getElementById('btnSaveHistoryForm').addEventListener('click', saveCurrentToHistory);
+                document.getElementById('btnPrint').addEventListener('click', triggerPrintReceipt);
+                document.getElementById('btnDownload').addEventListener('click', downloadReceiptHtml);
+
+                document.getElementById('inputSearchHistory').addEventListener('input', renderHistoryTable);
+                document.getElementById('btnExportCsv').addEventListener('click', exportHistoryToCsv);
+                document.getElementById('btnClearHistory').addEventListener('click', function () {
+                    if (historyList.length === 0) {
+                        showToast('Riwayat sudah kosong');
+                        return;
+                    }
+                    historyList = [];
+                    saveHistoryToStorage();
+                    renderHistoryTable();
+                    showToast('Semua riwayat transaksi telah dihapus');
+                });
+
+                loadHistoryFromStorage();
+                applyPrintFormat('a4');
+                setPotonganMode('kg');
+                renderWeightInputs();
+                updateReceipt();
+                renderHistoryTable();
+            });
+        })();
+    </script><script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+        console.warn('Registrasi Service Worker gagal:', err);
+      });
+    });
+  }
+</script>
+</body>
+</html>
